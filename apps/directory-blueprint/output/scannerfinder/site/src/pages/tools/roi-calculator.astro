@@ -1,7 +1,7 @@
 ---
 // ROI Calculator: will a scanning device pay for itself? Ported from apps/price-tools/index.html (ROI tab).
 // The maths runs in the browser. The optional "Get the full comparison" form posts to site.json
-// contact.leadsEndpoint (FormSubmit, approved by Dan 2026-10-13; it emails each lead to the leads inbox). Device defaults: keep in sync with
+// contact.leadsEndpoint (/api/lead: Maileroo emails each lead to the leads inbox; FormSubmit dropped 2026-11-03, GDPR). Device defaults: keep in sync with
 // research/device-price-tools-spec.md and data/device-prices-seed.csv.
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -196,7 +196,7 @@ const schema = [{
   sel.addEventListener('change', function (e) { load(+e.target.value); });
   load(0);
 
-  // Lead form: posts the answers plus the calculator's numbers; FormSubmit emails them to the leads inbox.
+  // Lead form: posts the answers plus the calculator's numbers; /api/lead emails them to the leads inbox.
   var lf = $('#leadForm');
   // Country "Other": a required free-text box for the country name.
   var lc = $('#lCountry'), lo = $('#lOther'), low = $('#lOtherWrap');
@@ -213,13 +213,11 @@ const schema = [{
     data.device_price = $('#dPrice').value; data.session_price = $('#sPrice').value; data.sessions_per_week = $('#sWeek').value;
     data.payback = $('#kPayback').textContent; data.net_per_month = $('#kNet').textContent;
     data.page = location.href;
-    data._subject = 'ScannerFinder ROI lead: ' + data.device + ' (' + data.country + ', ' + data.timeline + ')';
-    data._template = 'table'; data._captcha = 'false';
     btn.disabled = true; msg.className = 'hint small'; msg.textContent = 'Sending…';
     fetch(lf.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && String(j.success) === 'true', j: j }; }); })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok === true, j: j }; }); })
       .then(function (res) {
-        if (!res.ok) throw new Error(res.j && res.j.message || 'failed');
+        if (!res.ok) throw new Error(res.j && res.j.error || 'failed');
         lf.reset(); low.hidden = true; lo.required = false; msg.className = 'hint small ok'; msg.textContent = 'Thanks. The comparison is on its way to your inbox.';
       })
       .catch(function () { msg.className = 'hint small err'; msg.innerHTML = 'That did not go through. Try again, or email <a href="mailto:hello@scannerfinder.com">hello@scannerfinder.com</a>.'; })

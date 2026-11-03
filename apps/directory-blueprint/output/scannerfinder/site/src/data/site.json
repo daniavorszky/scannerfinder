@@ -30,7 +30,7 @@
   "contact": {
     "email": "hello@scannerfinder.com",
     "formEndpoint": "",
-    "leadsEndpoint": "https://formsubmit.co/ajax/scannerfinder_leads@emailr.eu"
+    "leadsEndpoint": "/api/lead"
   },
   "tiers": {
     "premium": {

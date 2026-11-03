@@ -1,6 +1,6 @@
 // Transactional email through Maileroo (notify.scannerfinder.com). Key: Pages secret MAILEROO_API_KEY.
 // With MAIL_DEV=1 (local .dev.vars) nothing is sent; the message is logged instead.
-export async function sendMail(env, { to, subject, text, html }) {
+export async function sendMail(env, { to, subject, text, html, replyTo }) {
   if (env.MAIL_DEV === '1') { console.log(`[mail:dev] to=${to} subject=${subject}\n${text}`); return { ok: true, dev: true }; }
   if (!env.MAILEROO_API_KEY) return { ok: false, error: 'mail_not_configured' };
   let r;
@@ -11,7 +11,7 @@ export async function sendMail(env, { to, subject, text, html }) {
       body: JSON.stringify({
         from: { address: env.MAIL_FROM, display_name: 'ScannerFinder' },
         to: [{ address: to }],
-        reply_to: { address: env.MAIL_REPLY_TO },
+        reply_to: { address: replyTo || env.MAIL_REPLY_TO },
         subject, plain: text, html: html || undefined, tracking: false,
       }),
     });

@@ -153,9 +153,9 @@ const mark = l.featured ? 'Featured listing' : l.bestOfRank ? `Best of ${l.city}
       {l.claimed ? <h2>Claimed by the owner</h2> : <h2>Is this your business?</h2>}
       {l.claimed
         ? <p>The practitioner confirmed these details. <a href="/claim/profile/">Update your profile</a>.</p>
-        : <p>Claiming is free. Correct details, add photos and hear about featured placement in {l.city}.</p>}
+        : <p>Claiming is free. Correct details, add photos and hear about featured placement on the {city.name} page.</p>}
       {!l.claimed && <a data-sf="claim" class="btn action side-btn" href={claimHref} rel="nofollow">Claim this listing</a>}
-      <p class="meta"><a href="/featured/">Get featured</a> at the top of the {l.city} page.</p>
+      <p class="meta"><a href="/featured/">Get featured</a> at the top of the {city.name} page.</p>
     </div>
     <div class="side-card disclaimer-card">
       <h2>Disclaimer</h2>

@@ -117,7 +117,7 @@
       html += '<div class="grid">' + hits.slice(0, 24).map(function (l) {
         return '<article class="card"><h3><a href="' + l.p + '">' + esc(l.n) + '</a></h3>' +
           (l.v ? '<p class="rating"><span class="stars" aria-hidden="true">' + stars(l.r) + '</span> ' + l.r.toFixed(1) + ' <span class="meta">(' + l.v + ' reviews on Google)</span></p>' : '<p class="meta">No reviews yet</p>') +
-          '<p class="meta">' + esc(l.c) + (l.t ? ' (based in ' + esc(l.t) + ')' : '') + '</p>' +
+          '<p class="meta">' + esc(l.c) + (l.t ? ' (near ' + esc(l.t) + ')' : '') + '</p>' +
           (l.a.length ? '<ul class="chips">' + chipsFor(l, q, fs).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
       }).join('') + '</div>';
       if (hits.length > 24) html += '<p class="meta">Showing the first 24. Add a city or a service to narrow it down.</p>';

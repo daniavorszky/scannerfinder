@@ -58,6 +58,12 @@ export function e164(p) {
 }
 // The schema.org type of a listed business: niche.schemaType in site.json (the closest LocalBusiness
 // subtype, e.g. RoofingContractor, Plumber, Electrician; wiki/seo/schema.md), LocalBusiness when unset.
+// A folded listing's card line: "8 mi from Altamonte Springs" (or "near" without coordinates); '' when not folded.
+export function foldedNote(l) {
+  if (!l.pageCity || l.pageCity === l.city) return '';
+  const mi = l.pageKm ? Math.max(1, Math.round(l.pageKm * 0.621371)) : 0;
+  return mi ? `${mi} mi from ${l.pageCity}` : `near ${l.pageCity}`;
+}
 export function businessType(site) { return (site.niche && site.niche.schemaType) || 'LocalBusiness'; }
 export function telHref(p) {
   const d = (p || '').replace(/\D/g, '');
@@ -122,7 +128,9 @@ export function loadDirectory() {
     const photos = optimized && r.photos ? r.photos.split(/[|,]/).map((s) => s.trim()).filter(Boolean) : [];
     const hours = parseHours(r.working_hours);
     return {
-      name: r.name, slug, city, citySlug, stateCode: r.state_code || site.state.code, postalCode: r.postal_code,
+      // city is the business's own city and never changes; pageCity is the city page it is shown on
+      // (the same, unless the city is under the floor and folded into a neighbour below).
+      name: r.name, slug, city, pageCity: city, citySlug, stateCode: r.state_code || site.state.code, postalCode: r.postal_code,
       county: r.county, address: r.address, street: r.street, phone: r.phone, website: r.website,
       lat: num(r.latitude), lng: num(r.longitude), rating, reviews, reviewsTags: r.reviews_tags,
       socials: (r.socials || '').split('|').map((s) => s.trim()).filter(Boolean).map((s) => { const i = s.indexOf('='); return i > 0 ? { network: s.slice(0, i), url: s.slice(i + 1) } : null; }).filter(Boolean),
@@ -158,7 +166,10 @@ export function loadDirectory() {
     if (best && bd > foldMaxKm) { remote.push({ ...f, underFloor: true }); continue; }
     if (best) {
       for (const l of f.listings) {
-        l.foldedFrom = l.city; l.citySlug = best.slug; l.city = best.name;
+        // The listing keeps its real city (address, schema, title); only the page it sits on changes.
+        // pageKm: how far the business is from the page city's centre, for the card's "N mi from" line.
+        l.foldedFrom = l.city; l.pageCity = best.name; l.citySlug = best.slug;
+        l.pageKm = l.lat && l.lng ? haversine(l, best) : null;
         l.path = `${CO}/${best.slug}/${l.slug}/`; l.cityPath = `${DIR}/${best.slug}/`;
         best.listings.push(l);
       }

@@ -10,7 +10,7 @@ const { slug } = Astro.props;
 const { site, listings } = loadDirectory();
 const l = listings.find((x) => x.slug === slug);
 const base = `https://${site.domain}`;
-const alt = l.bestOfRank ? `${l.name} is a best ${site.niche.singular} in ${l.city} on ${site.brand}` : `${l.name} is a verified ${site.niche.singular} on ${site.brand}`;
+const alt = l.bestOfRank ? `${l.name} is a best ${site.niche.singular} in ${l.pageCity} on ${site.brand}` : `${l.name} is a verified ${site.niche.singular} on ${site.brand}`;
 const snippet = `<a href="${base}${l.path}" rel="noopener">\n  <img src="${base}/badge/${l.slug}.svg" alt="${alt.replace(/"/g, '&quot;')}" width="220" height="64">\n</a>`;
 ---
 <Base title={`Your badge | ${site.brand}`} description={`Badge code for ${l.name}.`} path={`/badge/${l.slug}/`} noindex={true}>

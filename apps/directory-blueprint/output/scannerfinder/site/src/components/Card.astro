@@ -4,7 +4,7 @@ import Rating from './Rating.astro';
 import { topAttrs, formatPhone, telHref, isFeaturedIn } from '../lib/load.mjs';
 const { l, citySlug, town } = Astro.props;
 const featured = isFeaturedIn(l, citySlug || l.citySlug);
-const mark = featured ? 'Featured' : l.bestOfRank ? `Best of ${l.city} #${l.bestOfRank}` : l.premium ? 'Premium listing' : '';
+const mark = featured ? 'Featured' : l.bestOfRank ? `Best of ${l.region} #${l.bestOfRank}` : l.premium ? 'Premium listing' : '';
 const chips = topAttrs(l);
 // No logo found: two initials in the same tile, so every card's name starts at the same place.
 const initials = l.name.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter((w) => w && !/^(the|and|of|llc|ltd|inc)$/i.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');

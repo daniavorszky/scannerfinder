@@ -1,0 +1,14 @@
+{
+ "ao-scan-australia-bridgetown": {
+  "business_name": "AO Scan Australia",
+  "phone": "0424679791",
+  "website": "https://aoscanaustralia.com.au",
+  "devices": [
+   "AO Scan"
+  ],
+  "remote_sessions": true,
+  "free_consultation": true,
+  "price_confirmed": false,
+  "approved_on": "2026-12-04"
+ }
+}

@@ -93,11 +93,22 @@ function haversine(a, b) {
 let cache = null;
 // Device names in the claim form → attribute columns (attributes.json).
 export const CLAIM_DEVICES = { 'ZYTO': 'zyto', 'BICOM': 'bicom', 'Asyra/Qest4': 'asyra', 'NES Health': 'nes_health', 'Rayonex': 'rayonex', 'NLS': 'nls', 'SCIO/Indigo/Eductor': 'scio', 'MORA': 'mora', 'TimeWaver': 'timewaver', 'AO Scan': 'ao_scan' };
+// Practitioners type their number the local way (0424 679 791). The phone helpers above read any 10-digit
+// number as US, so a claimed number gets the listing's country code first (2026-12-04, first AU claim).
+const DIAL = { US: '1', CA: '1', GB: '44', AU: '61', NZ: '64', ZA: '27', IE: '353', DE: '49', RO: '40' };
+function intlPhone(p, code) {
+  const s = String(p).trim();
+  if (s.startsWith('+') || !DIAL[code]) return s;
+  const d = s.replace(/\D/g, '');
+  if (code === 'US' || code === 'CA') return d.length === 10 ? '+1' + d : s;
+  return d.startsWith('0') ? `+${DIAL[code]}${d.slice(1)}` : s;
+}
+
 function applyClaim(r, c) {
   if (!c) return;
   r.claimed = 'true'; r.claimed_on_scannerfinder = 'yes';
   if (c.business_name) r.name = c.business_name;
-  if (c.phone) r.phone = c.phone;
+  if (c.phone) r.phone = intlPhone(c.phone, r.state_code);
   if (c.website) r.website = c.website;
   if (c.devices && c.devices.length) {
     for (const [name, key] of Object.entries(CLAIM_DEVICES)) r[key] = c.devices.includes(name) ? 'true' : 'false';

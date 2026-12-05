@@ -48,6 +48,10 @@ def city_of(r):
     return last if last and not any(ch.isdigit() for ch in last) else "your area"
 
 
+# Dan, 2026-12-05: Canada excluded (CASL: implied consent only, burden of proof on us, high risk).
+NO_INVITE_COUNTRIES = {"CA"}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--tier", default="A"); ap.add_argument("--claim-base", default="https://scannerfinder.com/claim/")
     a = ap.parse_args()
@@ -63,7 +67,8 @@ def main():
     claimed = set(json.load(open(ov_path))) if ov_path.exists() else set()
     rows = [r for r in csv.DictReader(open(DATA / "listings_profiled.csv"))
             if r["status"] == "include" and r["invite_tier"] == a.tier and (r["final_email"] or r["contact_page_url"])
-            and r["cid"] not in skip and slug_of.get(r["cid"]) and slug_of[r["cid"]] not in claimed]
+            and r["cid"] not in skip and r["country"] not in NO_INVITE_COUNTRIES
+            and slug_of.get(r["cid"]) and slug_of[r["cid"]] not in claimed]
     out = []
     for r in rows:
         r["city"] = city_of(r)

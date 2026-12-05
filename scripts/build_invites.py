@@ -9,10 +9,11 @@ Output (merge fields used by drafts/invite-email.md: email, business_name, city,
                                     in data/email_overrides.csv -> send via the site's contact form or phone
 Usage: python3 scripts/build_invites.py --tier A [--claim-base https://scannerfinder.com/claim/]
 """
-import argparse, csv, re
+import argparse, csv, json, re
 import os
 from pathlib import Path
 
+SITE_DATA = Path(__file__).resolve().parent.parent / "apps" / "directory-blueprint" / "output" / "scannerfinder" / "site" / "src" / "data"
 DATA = Path(os.environ.get("SF_DATA") or Path(__file__).resolve().parent.parent / "data")
 COUNTRY = {"US": "the US", "GB": "the UK", "CA": "Canada", "AU": "Australia", "NZ": "New Zealand", "IE": "Ireland", "ZA": "South Africa", "DE": "Germany", "RO": "Romania"}
 # monthly Google searches for scan/bioresonance terms per country (business plan, DataForSEO 2026-10-09)
@@ -48,12 +49,21 @@ def city_of(r):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--tier", default="A"); ap.add_argument("--claim-base", default="{claim_base}/")
+    ap = argparse.ArgumentParser(); ap.add_argument("--tier", default="A"); ap.add_argument("--claim-base", default="https://scannerfinder.com/claim/")
     a = ap.parse_args()
     eo = DATA / "email_overrides.csv"
-    drop = {o["cid"] for o in csv.DictReader(open(eo)) if o["action"] == "drop_email"} if eo.exists() else set()
+    ov = list(csv.DictReader(open(eo))) if eo.exists() else []
+    drop = {o["cid"] for o in ov if o["action"] == "drop_email"}
+    skip = {o["cid"] for o in ov if o["action"] == "skip_invite"}   # not a practitioner, duplicate owner, etc.
+    # The claim link must use the slug the site builds (/claim/?listing=<slug>); rows no longer in the directory
+    # or already claimed get no invitation (2026-12-05).
+    site = SITE_DATA / "listings.csv"
+    slug_of = {r["cid"]: r["slug"] for r in csv.DictReader(open(site, encoding="utf-8"))} if site.exists() else {}
+    ov_path = SITE_DATA / "claims-overlay.json"
+    claimed = set(json.load(open(ov_path))) if ov_path.exists() else set()
     rows = [r for r in csv.DictReader(open(DATA / "listings_profiled.csv"))
-            if r["status"] == "include" and r["invite_tier"] == a.tier and (r["final_email"] or r["contact_page_url"])]
+            if r["status"] == "include" and r["invite_tier"] == a.tier and (r["final_email"] or r["contact_page_url"])
+            and r["cid"] not in skip and slug_of.get(r["cid"]) and slug_of[r["cid"]] not in claimed]
     out = []
     for r in rows:
         r["city"] = city_of(r)
@@ -66,7 +76,7 @@ def main():
             "channel": "email" if email and r["country"] in EMAIL_COUNTRIES else "contact_form",
             "email": email, "contact_page_url": r["contact_page_url"], "contact_form": r["contact_form"], "phone": r["phone"], "business_name": clean_name(r["title"]), "city": r["city"],
             "country": r["country"], "country_name": COUNTRY.get(r["country"], r["country"]), "device_phrase": device_phrase(r),
-            "profile_clause": clause, "search_volume": SEARCHES.get(r["country"], ""), "claim_url": a.claim_base + r["cid"],
+            "profile_clause": clause, "search_volume": SEARCHES.get(r["country"], ""), "claim_url": f"{a.claim_base}?listing={slug_of[r['cid']]}&mtm_campaign=claim-invite-{a.tier.lower()}",
             "email_quality": r["email_quality"], "invite_score": r["invite_score"], "pays_for_ads": r["pays_for_ads"],
             "cid": r["cid"], "url": r["url"],
         })

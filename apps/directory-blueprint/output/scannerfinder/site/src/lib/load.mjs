@@ -276,7 +276,7 @@ export function loadDirectory() {
   // Service pages (/services/<slug>/): one per attribute that carries a `service` block in attributes.json
   // ({ title, slug, intro }) and that at least the city floor of listings confirm. No block, no page.
   const services = attributes.filter((a) => a.service && a.service.title).map((a) => {
-    const confirmed = listings.filter((l) => attrValue(l, a.key) === 'true').sort((x, y) => y.score - x.score || x.name.localeCompare(y.name));
+    const confirmed = listings.filter((l) => attrValue(l, a.key) === 'true').sort((x, y) => (y.claimed - x.claimed) || y.score - x.score || x.name.localeCompare(y.name));
     const slug = a.service.slug || slugify(a.key);
     const family = a.service.family || 'services';   // 'devices' = brand pages (04-plan.md), 'services' = feature pages
     const path = `/${family}/${slug}/`;
@@ -362,10 +362,11 @@ export function isFeaturedIn(l, citySlug) {
   if (l.featured === 'city') return l.citySlug === citySlug;
   return false;
 }
-// City page order: featured first, then paid best-of positions, then listings where
-// site.sortAttribute is true (when set), then everyone else. Within a group: rating x log(reviews).
+// City page order: featured first, then paid best-of positions, then claimed listings (Dan, 2026-12-05: the
+// promise in the claim invitations), then listings where site.sortAttribute is true (when set), then everyone
+// else. Within a group: rating x log(reviews).
 export function sortListings(list, citySlug, sortAttr = '') {
-  const rank = (l) => (isFeaturedIn(l, citySlug) ? 0 : l.bestOfRank ? 1 : sortAttr && attrValue(l, sortAttr) === 'true' ? 2 : 3);
+  const rank = (l) => (isFeaturedIn(l, citySlug) ? 0 : l.bestOfRank ? 1 : l.claimed ? 2 : sortAttr && attrValue(l, sortAttr) === 'true' ? 3 : 4);
   return [...list].sort((a, b) => rank(a) - rank(b) || (a.bestOfRank || 99) - (b.bestOfRank || 99) || b.score - a.score || a.name.localeCompare(b.name));
 }
 export function fillFaq(template, site, cityName, countryName = site.state.name) {

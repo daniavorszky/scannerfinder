@@ -14,7 +14,7 @@ The ladder from the video plus receipts from operators in the community, with wh
 | Display ads | No (Ezoic wants ~250k visitors/mo; Mediavine/Raptive harder) | nothing |
 | **Featured listings, $29 to $500 a month each** | **Yes** | featured slots on every city page and the home page, a `/featured/` page with tiers and Payment Links, a `featured` column in the CSV that Gate 5 reads |
 | **Premium listing, $97 a year** (the easiest sale) | **Yes** | the optimized listing state (photos, all links, embedded map), a "Listed on [Brand]" badge the business embeds on its own site with a link back, a `premium` column |
-| **Best-of placement, one-time, $100 floor up to $1,200, always with a press release** (operators' receipts; Trust Analytica charges $750 for the same thing) | **Yes** | the city page is the "best [niche] in [city]" list; a `best_of_rank` column pins the paid position; the package is placement plus a press release (AB Newswire, about $10) plus the badge. The $100 floor exists to pay for the release. |
+| **Spotlight placement, one-time, $100 floor up to $1,200, always with a press release** (older lessons call it best-of placement) | **Yes** | a pinned position at the top of the city page, labeled **Sponsored** on the card and the listing page; a `best_of_rank` column sets it; the rest of the list stays data-sorted; the package is placement plus a press release (AB Newswire, about $10) plus a "Featured on [Brand]" badge. The $100 floor exists to pay for the release. |
 | Your own services (SEO, GMB optimization, a site) | **Yes, the main one for most members** | nothing on the site; the listing is the reason to call. See the outreach section below. |
 | Sell leads | Yes, later | a per-city lead form or a tracked number (WhatConverts) once the pages rank |
 | Podcast feature (Podstack) | member's choice, off the site | a founder interview sold with the listing; nothing to build |
@@ -31,22 +31,25 @@ Every listing page carries "Is this your business? Claim it." The claim form (no
 - **State featured, $499/mo:** home page block plus every city page in the cluster, followed link, description rewrite, lead form on their listing page.
 One business per tier per city. Sold by hand: the member sends the Payment Link, flips the `featured` column (`city` / `county` / `state`), rebuilds.
 
-**Pricing is an open decision.** The video's range is monthly ($29 to $500). The room's receipts are a $97 a year premium listing and a one-time best-of package up to $1,200. Ship both shapes in the template and let the pilot pick.
+**Pricing is an open decision.** The video's range is monthly ($29 to $500). The room's receipts are a $97 a year premium listing and a one-time spotlight package up to $1,200. Ship both shapes in the template and let the pilot pick.
 
 ## The two listing states
 - **Basic (unclaimed):** name, address, phone, rating, review count, attributes, description, map link, nofollow website link. No photos, no social links.
 - **Optimized (claimed and premium, or any featured tier):** photos supplied by the owner, every link (site and socials, followed), the embedded Google map, hours, the badge. This gap is the pitch: "you've got a listing and it's not optimized."
 
 ## The badge is a link, so it ships as HTML
-The badge snippet in `templates/featured-tiers.md` is an HTML embed, never a JPEG. The line that works: "send this to your developer or we'll do it for you." Offer to install it, because the point is the link from the owner's site to their listing page. Word it as accreditation ("Verified [niche] on [Brand]", "Best [niche] in [city] [year]"), which is also how it gets placed ([[authority-and-links]]).
+The badge snippet in `templates/featured-tiers.md` is an HTML embed, never a JPEG. The line that works: "send this to your developer or we'll do it for you." Offer to install it, because the point is the link from the owner's site to their listing page. Word it as a plain fact: "Listed on [Brand]" for premium, "Featured on [Brand]" for a spotlight spot. Never "Verified" or "Best": the business paid for it and nothing was verified ([[authority-and-links]]).
 
-## The best-of play (credited to Bradley Benner)
-The city page ranks the top listings, so every city page is a "best [niche] in [city]" list. Call the businesses on it to congratulate them and open the relationship. Six months later, call the ones not on it: "we're updating our best-of list." Charge for the placement, packaged with a press release and the badge. The `best_of_rank` column controls the pinned positions; unpaid positions stay data-sorted.
+## Labels on every paid spot
+Every paid position is labeled where it shows: Featured, Premium listing or Sponsored, on the card and on the listing page. Under the city list heading the page says the list is sorted by Google rating and reviews and that marked spots are paid. The terms and About pages say the same. These labels ship in the template; never remove or soften them.
 
-**The press release anatomy:** the release is about the business, not the directory. Its three links go to the business's home page, to its listing page on the directory, and to the city best-of page. One release strengthens three parts of the directory. Sell the top spot from $100 and up; the first $100 covers the release ([[authority-and-links]]).
+## Congratulate the top of the list (credited to Bradley Benner)
+The city page sorts listings by Google rating and reviews, so its top is a "best [niche] in [city]" list built from data. Call those businesses to congratulate them and open the relationship. The order is never for sale: a business can buy a spotlight spot, which sits above the list labeled Sponsored, but never a place inside the ranked list or a "best" badge. Don't call the businesses that aren't on the list to suggest they could pay to be on it.
+
+**The press release anatomy:** the release is about the business, not the directory. Its three links go to the business's home page, to its listing page on the directory, and to the city page. One release strengthens three parts of the directory. Sell the spotlight from $100 and up; the first $100 covers the release ([[authority-and-links]]).
 
 ## The outreach the directory unlocks
-- The warm line: "You and I are connected because you've got a listing on my directory, the largest directory of [niche] in [state]. Is your map listing correct?"
+- The warm line: "I run [Brand], a directory of [niche] in [state], and your business is listed from your Google Maps listing. Is it correct?" Say plainly that you built the directory and listed them from public data. Don't say "we're connected", and don't call it the largest unless you can show it.
 - Then the optimization pitch, then the low-ticket SEO or GMB entry offer. For operators who run them, directories are the number one client source; one gets one to two audit requests a day off a single directory.
 - Self-submissions on an aged directory are the warmest calls of all.
 

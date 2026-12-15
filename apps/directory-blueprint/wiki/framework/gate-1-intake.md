@@ -17,7 +17,7 @@ Every artifact goes into `output/<slug>/`. The slug is `<state code, lowercase>-
 
 - **Never recommend or pre-fill a niche, a state, a domain or a person's name.** Not from this folder, not from the machine (git author, OS user, earlier projects), not from your own judgment. Every option you present is either the member's own words or a shape (category domain, own domain), never a concrete pick. Examples in this wiki (a pool builder vertical, Florida) are examples of the shape, not suggestions.
 - **A member who names a vertical is not questioned about it.** Record it and go on. No scorecard, no "have you considered", no second option, no numbers they did not ask for. Members stall on this choice more than on anything else in the course, and the job here is to get them building (Shawn, 2026-10-01). Two exceptions only, both in "The vertical check" below: the member asks for a check (or says they have no vertical, or says they are unsure), or the estimate raises a `VERTICAL FLAG`. Whether a member is unsure is theirs to say; never read doubt into an answer that names a vertical.
-- **You never originate a vertical.** A member without one is helped to check the ones they name (below), in their words; if they have none to name, Step 1 of the course (Niche Finder GPT) is where candidates come from.
+- **You never originate a vertical.** A member without one is helped to check the ones they name (below), in their words; if they have none to name, Step 1 of the course is where candidates come from.
 - **One question per turn**, a sentence of why, one concrete example, and the reply format the answer needs (a word, a URL, a list, a yes or no). No stacked questions. The one exception is the three yes or no points of a requested vertical check, which are asked together because they are one judgment.
 - If the member's answer is unclear, ask one follow-up, do not guess.
 
@@ -35,7 +35,7 @@ There are three situations, and only these.
 
 **3. The member says they have no vertical, says they are unsure of theirs, or asks "is this a good one".** Then, and only then, run the check:
 - If they already own microsites, the course's answer is that service in that state (Step 1: "if you already have microsites, this step is done"). Say so and ask whether that is the directory.
-- Otherwise ask for up to three services they are weighing, in their own words, and the state. If they have none to name, send them to the Niche Finder GPT in Step 1 and stop; the check works on candidates, it does not invent them. A half-formed answer ("something with pools") is turned into Maps categories with `scripts/fetch_dataforseo.py --find-category <word>` (free): show the three or four that are trades and ask which one they mean.
+- Otherwise ask for up to three services they are weighing, in their own words, and the state. If they have none to name, send them to Step 1 of the course and stop; the check works on candidates, it does not invent them. A half-formed answer ("something with pools") is turned into Maps categories with `scripts/fetch_dataforseo.py --find-category <word>` (free): show the three or four that are trades and ask which one they mean.
 - With DataForSEO connected, run `python3 scripts/check_vertical.py --category <id> --state <State>` on the first candidate (about five cents each; the card ends with the cost, so run it without asking first). It prints one card: the category exists, the size against the 200 to 5,000 band, how much of the category is the trade, and how many have a website. Show the card as it is and add nothing to it: no search results, no competitors, no volumes. Then ask the three things the script cannot measure as one yes or no question: do people get more than one quote for this job, does it run four figures with no favorite company, and is there something real to explain about choosing one.
 - **The first candidate that passes is the vertical.** Say "this one passes, we build it" and go to question 2 or 3. Check the next candidate only when one fails or the member asks. Never lay candidates side by side, never rank them, never bring up search volumes or difficulty scores: low volume is fine for a directory (Step 1), and a table of numbers is how a member loses a week. Three candidates is the limit for one sitting. A candidate that fails is told with the check it failed, in one line; the member may still say "build it anyway", and then it is built without further comment. If all three fail and the member picks none, send them back to Step 1 with which check each failed.
 - Without DataForSEO there is nothing to measure. Ask the three yes or no questions, point at the seven checks in Step 1, and take the member's decision.
@@ -58,10 +58,10 @@ Why: the domain is the brand and the site title. **Category shape is the recomme
 
 **4. Owned microsites.**
 > Do you already have microsites or a business of your own in this niche and state? If yes, list their phone numbers, nothing else. If not, say none.
-Why: those rows are flagged `owned` and listed like any other business ([[footprint-rules]]). Phone numbers are the only identifier the pipeline needs.
+Why: those rows are flagged `owned`. They are left out by default, or shown with the owned mark if the member wants them in, and never hold a paid spot ([[footprint-rules]]). Phone numbers are the only identifier the pipeline needs.
 
 **5. Publisher name.**
-> Type the name that fronts the directory as its publisher. Your own name, or a persona you will run consistently everywhere: same name, photo, bio and contact for years.
+> Type the name that fronts the directory as its publisher: your own name or your real company's name. Not an invented person.
 Why: a directory is a magazine and a magazine has a publisher ([[publisher-entity]]). Never suggest a name.
 
 **6. Publisher details.**

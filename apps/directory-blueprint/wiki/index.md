@@ -8,7 +8,7 @@ Read this first, then open the pages it points to. Add a line whenever you creat
 - [page-types](framework/page-types.md): every page type, required contents, word floors (the four city size classes with their word and FAQ bands; the built home page at 800 to 1,500), the place-first city copy rule, the city FAQ block.
 - [listings-cleaning](framework/listings-cleaning.md): the Gate 2 rules (state, closed, zero reviews, 12-month freshness on DataForSEO input, niche match with the trade's own name words plus the category, dedupe, thin flag on `description`) and the report the script must produce (kept rows by primary type, rows kept only by the category fallback for Gate 4, rows held by the cities over the floor).
 - [enrichment](framework/enrichment.md): the Gate 3 attribute method (true / false / not enough info), description voice, cost gate.
-- [footprint-rules](framework/footprint-rules.md): owned microsites listed like any other; no GA/GSC beside a network; what is and is not allowed.
+- [footprint-rules](framework/footprint-rules.md): owned sites left out or marked as owned, never paid spots; what is and is not allowed.
 - [monetization-slots](framework/monetization-slots.md): featured tiers, the claim flow, lead sales, display ads out.
 - [outscraper-columns](framework/outscraper-columns.md): the listings CSV layout (Outscraper's columns), how the DataForSEO fetch maps onto it, which columns the pipeline uses, and that `about` is attribute JSON, not text.
 - [master-template](framework/master-template.md): the Astro template is the structure and weighs heaviest in every build; the sites a member names are design pointers for the look only. Section by section, with the settings that carry the look; the reference build ships as HTML in `templates/master-reference/site/` (1,714 pages, the first reference in every build and the default look, content never reused), with screenshots beside it; no byline on the buyer's guide, the publisher is named in the vetting band, the footer and About (locked by Shawn, 2026-09-30).
@@ -33,7 +33,7 @@ Read this first, then open the pages it points to. Add a line whenever you creat
 
 ## Templates
 - [claim-form.html](../templates/claim-form.html): no-backend claim-your-listing form.
-- [featured-tiers.md](../templates/featured-tiers.md): five tiers (three monthly, premium yearly, best-of one-time), the badge snippet, where the Payment Links go.
+- [featured-tiers.md](../templates/featured-tiers.md): five tiers (three monthly, premium yearly, spotlight one-time, all labeled as paid), the badge snippet, where the Payment Links go.
 - [astro/](../templates/astro/README.md): the complete Astro project Gate 5 copies to `output/<slug>/site/` and fills (site.json, listings.csv, attributes.json, city-copy.json, About, resources), with the optional settings (`foldMaxKm` default 40), the domain-before-registration note, the `dump-cities.mjs` argument and the npm 11 warning note. Smoke-tested 2026-09-28, rebuilt on the dry run's data 2026-09-30.
 - [worker/](../templates/worker/README.md): the mail worker (Email Worker, KV queue, Claude triage, review page), copied to `output/<slug>/worker/` and filled by `scripts/mail_worker.py setup`; the owner's three dashboard steps and the queue commands.
 - [astro-skeleton.md](../templates/astro-skeleton.md): the one-screen file map of that project.

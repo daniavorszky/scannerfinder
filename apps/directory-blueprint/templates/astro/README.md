@@ -20,13 +20,13 @@ This folder is a complete, buildable Astro 5 project. Gate 5 copies it to `outpu
 
 From Gate 2: `name, phone, website, address, street, city, state_code, postal_code, county, latitude, longitude, type, subtypes, rating, reviews, reviews_tags, description, working_hours, verified, location_link, area_service, slug, city_slug, thin, featured, featured_cities, claimed`.
 From Gate 3: one column per attribute key with `true` / `false` / `not enough info`, and `description_enriched`.
-Sales columns the member flips by hand: `featured` (`city` / `county` / `state`), `featured_cities` (city slugs for county), `premium` (`true`), `best_of_rank` (1 to 3), `claimed` (`true`), `photos`.
-`owned` is never read by the site (footprint rule).
+Sales columns the member flips by hand: `featured` (`city` / `county` / `state`), `featured_cities` (city slugs for county), `premium` (`true`), `best_of_rank` (1 to 3, a paid spotlight spot, shown as Sponsored), `claimed` (`true`), `photos`.
+`owned` shows the "Owned by this directory's publisher" mark and blocks any paid position (footprint rule).
 
 ## What the skeleton already does
 
 - Routes: `/`, `/directory/` (browse, noindex), `/directory/<state>/`, `/directory/<state>/<city>/`, `/company/<state>/<city>/<slug>/`, `/search/` (noindex), `/claim/`, `/featured/`, `/about/`, `/contact/`, `/privacy/`, `/terms/`, `/resources/`, `/resources/<slug>/`, `/services/` and `/services/<slug>/` (only when an attribute carries a `service` block and at least the city floor of listings confirm it), `/favicon.svg`, `/badge/<slug>/` + `/badge/<slug>.svg`, `/robots.txt`, `/sitemap-index.xml`.
-- City floor (default 3) with under-floor cities folded into the nearest city page (or kept as an indexed small-town page when further than `foldMaxKm`); a folded listing keeps its real city in its address, title and schema and its card says "N mi from [page city]"; nearby cities by distance; card order featured, then best-of rank, then rating x log(reviews); 60-card cap with an "All N" list below.
+- City floor (default 3) with under-floor cities folded into the nearest city page (or kept as an indexed small-town page when further than `foldMaxKm`); a folded listing keeps its real city in its address, title and schema and its card says "N mi from [page city]"; nearby cities by distance; card order featured, then sponsored spotlight (`best_of_rank`), then rating x log(reviews); 60-card cap with an "All N" list below.
 - Two listing states: basic (no photos, nofollow website link) and optimized (claimed premium or any featured tier: photos, followed link, embedded map, badge).
 - Launch lean: thin listings (`thin=true`, or under 5 reviews or no description) and the badge, claim, featured and legal pages carry `noindex` and are excluded from the sitemap. Claiming or a paid tier un-thins a page.
 - JSON-LD per page type (WebSite, Organization with founder and publisher, Person on About, CollectionPage + ItemList of the business type on city and service pages, the business type from `niche.schemaType` with hours on listings (no `aggregateRating`: the ratings are Google's, wiki/seo/schema.md), telephone in E.164, FAQPage, BreadcrumbList, Article on resources), `datePublished` from `launchDate` and `dateModified` from the build date.

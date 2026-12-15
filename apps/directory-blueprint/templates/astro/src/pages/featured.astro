@@ -7,8 +7,8 @@ const t = site.tiers;
 const title = `Featured placement for ${site.niche.plural} | ${site.brand}`;
 const description = `Get your ${site.niche.singular} business to the top of its city page on ${site.brand}. One business per tier per city.`;
 const tiers = [
-  { key: 'premium', name: 'Premium listing', price: t.premium?.price, link: t.premium?.link, what: 'Your photos, every link followed, embedded map, hours, and a "Verified" badge for your own website that links back to your listing.' },
-  { key: 'best-of', name: 'Best-of placement', price: t.bestOf?.price, link: t.bestOf?.link, what: `A pinned position on the "best ${site.niche.plural} in your city" list, a press release about your business, and the "Best of" badge.` },
+  { key: 'premium', name: 'Premium listing', price: t.premium?.price, link: t.premium?.link, what: 'Your photos, every link followed, embedded map, hours, and a "Listed on" badge for your own website that links back to your listing.' },
+  { key: 'best-of', name: 'Spotlight placement', price: t.bestOf?.price, link: t.bestOf?.link, what: `A pinned position at the top of your city page, labeled Sponsored, a press release about your business, and a "Featured on" badge. The rest of the page stays sorted by rating and reviews.` },
   { key: 'city', name: 'City featured', price: t.city?.price, link: t.city?.link, what: 'The top card on your city page, a followed link and a photo. One business per city.' },
   { key: 'county', name: 'County featured', price: t.county?.price, link: t.county?.link, what: 'The top card across a cluster of nearby cities, plus the featured mark on your listing.' },
   { key: 'state', name: 'State featured', price: t.state?.price, link: t.state?.link, what: `A block on the home page and every city page in your cluster, a rewritten description and a lead form on your listing.` },
@@ -18,7 +18,7 @@ const tiers = [
   <Fragment slot="head">
     <div class="hero compact">
       <h1>Get <span class="hl">featured</span></h1>
-      <p class="lede">City pages rank {site.niche.plural} by rating and reviews. Featured and best-of positions sit above that list. One business per tier per city, so a spot is either open or it is not.</p>
+      <p class="lede">City pages rank {site.niche.plural} by rating and reviews. Featured and spotlight positions are paid, sit above that list and are labeled Featured or Sponsored. One business per tier per city, so a spot is either open or it is not.</p>
     </div>
   </Fragment>
   <div class="tiers">

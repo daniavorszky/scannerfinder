@@ -116,10 +116,12 @@ export function loadDirectory() {
     if (seen.has(slug)) slug = `${slug}-${r.postal_code || seen.size}`;
     seen.add(slug);
     const attrs = attributes.map((a) => ({ key: a.key, label: a.label, value: normalizeAttr(r[a.key]) }));
-    const featured = (r.featured || '').toLowerCase().trim(); // '', city, county, state
-    const premium = truthy(r.premium);
+    // A site the publisher owns is shown with an "owned" mark and can never hold a paid position (footprint-rules.md).
+    const owned = truthy(r.owned);
+    const featured = owned ? '' : (r.featured || '').toLowerCase().trim(); // '', city, county, state
+    const premium = owned ? false : truthy(r.premium);
     const claimed = truthy(r.claimed);
-    const bestOfRank = int(r.best_of_rank) || 0;
+    const bestOfRank = owned ? 0 : int(r.best_of_rank) || 0; // paid spotlight position, labeled Sponsored
     const reviews = int(r.reviews);
     const rating = num(r.rating);
     const description = r.description_enriched || r.description || '';
@@ -137,11 +139,10 @@ export function loadDirectory() {
       type: r.type, subtypes: r.subtypes, description, hours, verifiedOnGoogle: truthy(r.verified),
       mapLink: r.location_link || '', areaService: truthy(r.area_service), placeId: r.place_id,
       featured, featuredCities: (r.featured_cities || '').split(/[|,]/).map((s) => s.trim()).filter(Boolean),
-      premium, claimed, bestOfRank, thin, optimized, photos, attrs,
+      premium, claimed, bestOfRank, owned, thin, optimized, photos, attrs,
       path: `${CO}/${citySlug}/${slug}/`,
       cityPath: `${DIR}/${citySlug}/`,
       score: rating * Math.log10(reviews + 1),
-      // `owned` is intentionally not read here. It must never change rendering (footprint-rules.md).
     };
   });
 
@@ -273,7 +274,7 @@ export function isFeaturedIn(l, citySlug) {
   if (l.featured === 'city') return l.citySlug === citySlug;
   return false;
 }
-// City page order: featured first, then paid best-of positions, then listings where
+// City page order: featured first, then paid spotlight positions (labeled Sponsored), then listings where
 // site.sortAttribute is true (when set), then everyone else. Within a group: rating x log(reviews).
 export function sortListings(list, citySlug, sortAttr = '') {
   const rank = (l) => (isFeaturedIn(l, citySlug) ? 0 : l.bestOfRank ? 1 : sortAttr && attrValue(l, sortAttr) === 'true' ? 2 : 3);

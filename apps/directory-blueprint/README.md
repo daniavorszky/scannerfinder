@@ -9,7 +9,7 @@ This folder turns a Google Maps export into a ranked, monetizable local director
 - Your listings, one of two ways: **DataForSEO** (your API login saved once on this computer, from the Terminal, see "Connect DataForSEO" below; a whole state is usually a few dollars and Claude quotes the cost before pulling), or an **Outscraper export** of the exact category in your state saved as `input/listings-raw.csv`. Same-day test on one category and state: DataForSEO found 95 percent of the businesses the Outscraper scrape found, with the same phone and website on 99 percent of them, for $0.89 against about $24, and it includes emails. It does not know when a business closes, so the cleaning step drops anything not updated in a year.
 - A domain for the directory (or the intent to register the category name, like [state][niche].com).
 - Optional: one or two websites whose look you like (any industry). Without them the directory gets the finished default look, the one in the reference site (ask Claude to "show me the reference site", or double-click `view-reference-site.command` on a Mac or `view-reference-site.bat` on Windows in `templates/master-reference/`).
-- Who fronts the directory as publisher: your own name or a persona you will run consistently, their website if any, a short bio and a photo. A directory is a magazine, and a magazine has a publisher.
+- Who fronts the directory as publisher: your own name or your real company (not an invented persona), a website if any, a short bio and a photo. A directory is a magazine, and a magazine has a publisher.
 - Optional, for after launch: the bundled seo-content-engine skill uses the same DataForSEO connection to research and write resource pages.
 
 ## Connect DataForSEO (once, in the Terminal)
@@ -61,7 +61,7 @@ The site builds without them, but it cannot launch without them:
 
 ## After launch
 - A sold slot, a claimed listing, a corrected phone number: edit the CSV, `Run Gate 5`, redeploy. Never hand-edit generated pages.
-- Sell by hand: send the Stripe Payment Link, flip the column (`featured`, `premium`, `best_of_rank`, `claimed`), rebuild. Tiers and the badge snippet are in `templates/featured-tiers.md`.
+- Sell by hand: send the Stripe Payment Link, flip the column (`featured`, `premium`, `best_of_rank` for a spotlight spot, `claimed`), rebuild. Paid spots are labeled on the site automatically; leave the labels on. Tiers and the badge snippet are in `templates/featured-tiers.md`.
 - How the directory earns links and clients after launch is in `wiki/framework/authority-and-links.md`.
 
 ## After launch, optional: a real hello@ inbox with Claude triage

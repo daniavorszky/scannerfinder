@@ -23,7 +23,7 @@ One vertical, one state. Four content layers plus two utility pages.
 | Legal | `/privacy/`, `/terms/`, `/contact/` | 3 | realism |
 | Resource (optional) | `/resources/[slug]/` | 0 at launch, added on request | linkable reference pages ([[authority-and-links]]) |
 | Browse page | `/directory/` | 1 | the search box, every city A to Z and every listing by city; `noindex, follow`, an HTML sitemap with a search box. The nav's niche link and the crumb between Home and the state. Carries none of the home page's copy, so the two never compete |
-| Badge snippet | `/badge/[business-slug]/` | one per premium or best-of listing | conversion, not ranking (`noindex`) |
+| Badge snippet | `/badge/[business-slug]/` | one per premium or spotlight listing | conversion, not ranking (`noindex`) |
 
 One member's rebuild is the size reference: 4,796 pages generated, 1,028 in the sitemap at launch, thin profiles noindexed.
 
@@ -42,7 +42,7 @@ One member's rebuild is the size reference: 4,796 pages generated, 1,028 in the 
 - Listing page links its city page and the claim page. **Listing pages link out to the business website with `rel="nofollow"` by default;** featured listings get a followed link (that is part of what the tier buys, [[monetization-slots]]).
 - Breadcrumbs on every page (also as `BreadcrumbList`, [[schema]]).
 - Resource pages link to the city pages they concern and are linked from them and from the footer. Never change a resource or listing URL once it has an inbound link ([[authority-and-links]]).
-- **Owned microsites get exactly the same treatment as any other listing.** See [[footprint-rules]].
+- **Owned microsites are left out by default, or shown with the "Owned by this directory's publisher" mark, and never hold a paid position.** See [[footprint-rules]].
 
 ## Fold cap and sort attribute (pilot, 2026-09-29)
 - `foldMaxKm` in `site.json`: an under-floor town further than this from every city page is not folded. It gets a page of its own, indexed and in the sitemap like any city page (Shawn, 2026-09-29), listed on the state hub under "Smaller towns" and left out of the navigation and the home grid. It needs a `city-copy.json` entry with the 120-word floor ([[page-types]]). Without a cap the pilot would have shown a Lake Placid business under Lake Wales, 68 km away. **Default: 40 km**, the pilot's value, shipped in the skeleton's `site.json`; a reader in a town 40 km from the nearest city page would not call that page "near me". Gate 4 may change it in `04-plan.md` (a sparse state wants a larger value, a dense one a smaller), with the number of town pages it produces stated next to the choice; the dry run of 2026-09-30 chose 60 km for Colorado and got 21 town pages.

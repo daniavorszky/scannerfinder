@@ -45,7 +45,7 @@ Live check 2026-09-29 (curl from Shawn's Mac): five answered 200; Checkatrade an
 - **Structure:** category page, city page with the chosen businesses, one profile per business, a five-stage selection story (identification, qualification, reputation, experience, mystery shopping).
 - **Design cues:** editorial, magazine-like list pages; a "why we chose them" panel per business; a selection-process page that reads like a methodology.
 - **Monetization shown:** advertising on the list pages ("providers may choose to advertise on the page"). Winners get an email and a complimentary badge for their site (Local Search Forum, https://localsearchforum.com/threads/expertise-and-other-award-badges.57759/).
-- **What it teaches:** the badge-for-a-backlink pitch at scale and the best-of tier in [[monetization-slots]]. Frame in the Blueprint: the best-of page lives on the directory, the badge is an HTML embed that links back ([[authority-and-links]]).
+- **What it teaches:** the badge-for-a-backlink pitch at scale and the spotlight tier in [[monetization-slots]]. Frame in the Blueprint: the spotlight spot lives on the directory labeled Sponsored, the badge is an HTML embed that links back and never says "Best" ([[authority-and-links]]).
 
 ### 5. ThreeBestRated, https://threebestrated.com/
 - **What it is:** top three per city and category, US, Canada, UK, Australia and more; 200+ cities.

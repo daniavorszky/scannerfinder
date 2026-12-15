@@ -10,7 +10,7 @@ updated: 2026-09-30
 A directory is a magazine about a niche in a state, and a magazine has a publisher. Operators who do this well put a real person on every directory, with videos, and Google and ChatGPT know who owns what. The Blueprint makes that the default rather than a nice-to-have, because the people who look the directory up are the businesses the member is about to call.
 
 ## What Gate 1 collects
-- The name of the person who fronts the directory (the member, a partner, or a persona the member is prepared to operate as a real identity: consistent name, photo, bio, contact).
+- The name of the person who fronts the directory: the member, a real partner, or the member's real company. Never an invented persona: the directory sells placements to real businesses, and they deserve to know who they are dealing with.
 - The person's own website, if any. This is the top of the schema hierarchy; every asset they own points back to it with `sameAs`.
 - A short bio (60 to 120 words), a photo, and optionally a video for the About page.
 - The contact email and phone that appear on Contact. Cold-email domains forward to the real domain.
@@ -24,7 +24,7 @@ A directory is a magazine about a niche in a state, and a magazine has a publish
 ## Rules
 - Out-of-state ownership is not a problem. A Florida directory owned by someone in Ohio is a magazine, and readers expect magazines to have publishers elsewhere. What is a problem is anonymity.
 - The person must be findable and consistent across the member's assets. Same name, same photo, same bio shape on the personal site, the directory and the microsites that carry an author.
-- If a persona is used instead of a real person, it is operated as a real identity for years, not a stock photo and a first name. If the member is not prepared to do that, they use their own name.
+- No personas. If the member doesn't want their own face on it, the publisher is their real company, with a real contact, and the About page says who runs it.
 - Videos are optional and worth it: a 60-second "why I built this" on About is the strongest trust signal for a cold-called business owner.
 
 ## Naming

@@ -9,12 +9,10 @@ updated: 2026-09-16
 
 Locked by Shawn, 2026-09-16.
 
-- **Owned microsites are listed like any other business.** Same card, same page template, same nofollow rule on the outbound link unless the business buys a featured tier at the public price. No sitewide links, no "recommended" badge, no special placement.
-- The preference is real but obscured: the directory contains every listing in the state, so owning a few of them is invisible. The boost comes from holding the SERP three ways (microsite, directory, GBP), not from links.
+- **Owned sites are never passed off as independent businesses.** The default is to leave them out (put their phones in `04-exclusions.csv`). If the member wants them listed, they show with the "Owned by this directory's publisher" mark on the card and the listing page, keep their data-sorted place, carry a nofollow link and can never hold a paid position (featured, premium or spotlight). No sitewide links, no "recommended" badge, no special placement.
+- The boost comes from holding the SERP with honest, separate assets, not from links or hidden placement.
 - The video's phrase "a PBN of sorts of sorts" does **not** go into member-facing copy.
-- No Google Analytics and no Search Console property on the directory when it sits beside a microsite network. Use Cloudflare's analytics and the indexing tool's reports.
-- Do not host the directory on the same Cloudflare account as the microsites when the member has more than one account available; vary registrant details where allowed. (Same rule as the Microsite Blueprint's footprint section.)
-- The `owned` flag from Gate 2 exists so the report can list owned rows for the human. It must never change rendering.
+- The `owned` flag from Gate 2 drives the owned mark and blocks paid positions (`templates/astro/src/lib/load.mjs`). Never clear it to hide ownership.
 
 ## See also
 [[site-architecture]] · [[monetization-slots]]

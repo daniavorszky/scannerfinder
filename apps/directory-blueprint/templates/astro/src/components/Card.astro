@@ -4,7 +4,7 @@ import Rating from './Rating.astro';
 import { topAttrs, formatPhone, telHref, isFeaturedIn, foldedNote } from '../lib/load.mjs';
 const { l, citySlug } = Astro.props;
 const featured = isFeaturedIn(l, citySlug || l.citySlug);
-const mark = featured ? 'Featured' : l.bestOfRank ? `Best of ${l.pageCity} #${l.bestOfRank}` : l.premium ? 'Premium listing' : '';
+const mark = featured ? 'Featured' : l.bestOfRank ? 'Sponsored' : l.premium ? 'Premium listing' : l.owned ? "Owned by this directory's publisher" : '';
 const chips = topAttrs(l);
 ---
 <article class="card">

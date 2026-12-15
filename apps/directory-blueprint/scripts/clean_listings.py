@@ -171,7 +171,7 @@ def main():
                  else ("  (a loose scrape keeps 2 to 15%, a targeted category export about 20 to 25%; outside both, check the niche terms)" if not 2 <= rate <= 25 else ""))
     lines += ["", f"**Keep rate:** {rate:.1f}%" + rate_note,
               f"**Cities:** {len(cities)}, clearing the {a.city_floor}-listing floor: {len(floor_cities)}, holding {sum(floor_cities.values())} of the {len(rows)} kept rows",
-              f"**Owned rows found:** {sum(1 for r in rows if r['owned']=='true')} (listed like any other; see footprint-rules)",
+              f"**Owned rows found:** {sum(1 for r in rows if r['owned']=='true')} (excluded by default at Gate 4, or shown with the owned mark; see footprint-rules)",
               f"**Thin rows (noindex at launch):** {sum(1 for r in rows if r['thin']=='true')} (under {a.thin_reviews} reviews, or no description text; attribute JSON in `about` does not count as text)",
               f"**Website domains written to 02-domains.txt:** {len(domains)} (upload to Outscraper's Emails & Contacts scraper if the pull had no emails)",
               "", "## Kept rows by primary type", "",

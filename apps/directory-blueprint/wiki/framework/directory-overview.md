@@ -11,8 +11,8 @@ updated: 2026-09-28
 
 ## Why build one (in this order for Academy members)
 1. **Boost a vertical you already own.** Microsites in Orlando, Naples and Miami plus one Florida directory means you hold the SERP three ways (microsite, directory, GBP anchor). See [[footprint-rules]] for what that does and does not allow.
-2. **Rent the top spots.** Featured listings, premium badges and best-of placements. See [[monetization-slots]].
-3. **Get clients from it.** Every listing is a business you now have a reason to call: "we're connected because you have a listing on my directory." For operators in the community who run directories, they are the number one source of SEO clients, and one operator gets one to two audit requests a day cold-calling off a single directory. It is also the showcase: a directory can earn its keep with half its listings deindexed, because it exists to get clients and to show them what you do.
+2. **Rent the top spots.** Featured listings, premium listings and spotlight placements, each labeled as paid on the page. See [[monetization-slots]].
+3. **Get clients from it.** Every listing is a business you now have a reason to call: "I run a directory of [niche] in [state] and your business is listed. Is it correct?" For operators in the community who run directories, they are the number one source of SEO clients, and one operator gets one to two audit requests a day cold-calling off a single directory. It is also the showcase: a directory can earn its keep with half its listings deindexed, because it exists to get clients and to show them what you do.
 4. Sell leads. Display ads are out at this size (Ezoic wants about 250k visitors a month).
 
 ## What a compliant directory looks like

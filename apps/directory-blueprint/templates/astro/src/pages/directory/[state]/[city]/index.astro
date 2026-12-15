@@ -22,7 +22,7 @@ const description = `${city.count} ${site.niche.plural} in ${city.name}, ${site.
 const cards = city.listings.slice(0, site.maxCardsPerCity || 60);
 const rest = city.listings.slice(cards.length);
 const intro = city.copy?.intro || [
-  `${city.count} ${site.niche.plural} are listed in ${city.name}, ${site.state.name}, with ${city.totalReviews} Google reviews between them${city.avgRating ? ` and an average rating of ${city.avgRating.toFixed(1)}` : ''}. The list below puts featured businesses first, then paid best-of positions, then everyone else by rating and review count.`,
+  `${city.count} ${site.niche.plural} are listed in ${city.name}, ${site.state.name}, with ${city.totalReviews} Google reviews between them${city.avgRating ? ` and an average rating of ${city.avgRating.toFixed(1)}` : ''}. The list below puts featured businesses first, then sponsored positions, then everyone else by rating and review count.`,
 ];
 const faqs = city.copy?.faqs || attributeFaqs(city, site, attributes);
 const schema = [
@@ -51,6 +51,7 @@ const schema = [
 
   <section>
     <h2>Best {site.niche.plural} in {city.name}</h2>
+    <p class="meta">Sorted by Google rating and review count. Spots marked Featured or Sponsored are paid placements.</p>
     <div class="grid">{cards.filter((l) => !city.featured.includes(l)).map((l) => <Card l={l} citySlug={city.slug} />)}</div>
     {rest.length > 0 && (
       <>

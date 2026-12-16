@@ -362,7 +362,7 @@ export function isFeaturedIn(l, citySlug) {
   if (l.featured === 'city') return l.citySlug === citySlug;
   return false;
 }
-// City page order: featured first, then paid best-of positions, then claimed listings (Dan, 2026-12-05: the
+// City page order: featured first, then paid spotlight positions, then claimed listings (Dan, 2026-12-05: the
 // promise in the claim invitations), then listings where site.sortAttribute is true (when set), then everyone
 // else. Within a group: rating x log(reviews).
 export function sortListings(list, citySlug, sortAttr = '') {

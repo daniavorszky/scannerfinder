@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     '',
     `> ${site.brand} is an independent directory of ${total.toLocaleString('en-US')} ${site.niche.plural} in ${countries.length} countries, searchable by scanning device (ZYTO, BICOM, AO Scan, Asyra and more) and by region. Each listing shows the device the practitioner names, Google rating and review count, services such as remote sessions, and contact details taken from public records and the business's own website. Scan sessions are wellness services, not medical tests.`,
     '',
-    `Published by ${site.publisher.legalName || site.publisher.name} (${site.publisher.url}). Data updated ${buildDate}. Basic listings are free; paid placements are labelled as featured, premium or best-of and never change the organic ranking, which is Google rating weighted by review count.`,
+    `Published by ${site.publisher.legalName || site.publisher.name} (${site.publisher.url}). Data updated ${buildDate}. Basic listings are free; paid placements are labelled as Featured, Premium listing or Sponsored and never change the organic ranking, which is Google rating weighted by review count.`,
     '',
     '## Guides',
     link('What bioresonance is', '/bioresonance/', 'how the sessions work and what the evidence says'),

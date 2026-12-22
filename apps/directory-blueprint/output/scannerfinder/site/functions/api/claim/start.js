@@ -1,6 +1,7 @@
 // POST /api/claim/start — step 1: who is claiming which listing. Sends a one-hour confirmation link.
 import { json, readJson, str, isEmail, isUrl, now, esc } from '../../_lib/util.js';
 import { listing, ownershipMethod, createToken } from '../../_lib/claim.js';
+import { verificat } from '../../_lib/turnstile.js';
 import { sendMail, mailHtml } from '../../_lib/mail.js';
 
 const ROLES = new Set(['owner', 'practitioner', 'manager', 'other']);
@@ -15,6 +16,7 @@ export async function onRequestPost({ request, env }) {
   if (!isEmail(email) || name.length < 2) return json({ ok: false, error: 'missing_fields' }, 400);
   if (!l && !(np && str(np.name, 160).length >= 2 && str(np.city, 120))) return json({ ok: false, error: 'pick_listing' }, 400);
   if (np && !isUrl(str(np.website, 300))) return json({ ok: false, error: 'bad_website' }, 400);
+  if (!(await verificat(request, env, b['cf-turnstile-response']))) return json({ ok: false, error: 'bot' }, 403);
 
   // At most 3 confirmation emails per address per hour.
   const recent = await env.DB.prepare("SELECT count(*) AS n FROM claims WHERE email = ?1 AND updated_at > ?2")

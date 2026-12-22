@@ -19,6 +19,7 @@ const { site, buildDate } = loadDirectory();
     <p>When you ask for the device comparison on the ROI calculator, we receive your email, country, budget, buying timeline, background and the numbers you entered, so we can send you the comparison. We pass your details to authorised device distributors only if you tick the box that allows it.</p>
     <p>We measure how the site is used with Matomo, an analytics tool we host ourselves on a server in the European Union. It records the pages you view, the clicks on a listing's phone, website, directions and claim links, and what you search for. It does not set cookies, it shortens your IP address before storing it, and the data is not shared with anyone. Practitioners who claim their listing can see the totals for their own listing.</p>
     <p>Region pages show a map. Its map images are loaded from OpenStreetMap when the map scrolls into view, so your browser connects to their servers then; we send them no information about you.</p>
+    <p>Our forms are protected by Cloudflare Turnstile, which receives your IP address and technical details about your browser when you fill in a form, to tell people from robots.</p>
     <p>Hosting and form delivery are provided by third parties who process data on our behalf. Questions: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
   </div>
 </Base>

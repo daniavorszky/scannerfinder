@@ -53,6 +53,7 @@ const description = `Claim your free ${site.niche.singular} listing on ${site.br
     <p class="meta" id="email-help">An email on your website's domain, or the one shown on your website, confirms ownership straight away. Any other address works too; we then call the number on your Google profile.</p>
     <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
     <p class="form-error" id="claim-error" role="alert" hidden></p>
+    <div data-ts></div>
     <button class="btn" type="submit" id="claim-submit">Send my confirmation link</button>
   </form>
 
@@ -63,6 +64,7 @@ const description = `Claim your free ${site.niche.singular} listing on ${site.br
     <p class="meta" id="dev-link" hidden></p>
   </div>
 
+  <script is:inline src="/ts.js?v=1" defer></script>
   <script is:inline>
     (function () {
       var q = new URLSearchParams(location.search);
@@ -102,12 +104,13 @@ const description = `Claim your free ${site.niche.singular} listing on ${site.br
       var MSG = {
         missing_fields: 'Add your name and a valid email.', pick_listing: 'Pick your practice from the list, or add it as a new practice.',
         bad_website: 'The website should start with https://', rate_limited: 'Too many links sent to this address in the last hour. Try again later.',
+        bot: 'The anti-robot check did not pass. Reload the page and try again.',
         mail_failed: 'We could not send the email just now. Try again in a minute.'
       };
       var last = null;
       function send(body) {
         err.hidden = true; $('claim-submit').disabled = true;
-        return fetch('/api/claim/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        return (window.tsToken ? tsToken(form) : Promise.resolve('')).then(function (k) { body['cf-turnstile-response'] = k; return fetch('/api/claim/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); })
           .then(function (r) { return r.json(); })
           .then(function (j) {
             $('claim-submit').disabled = false;
@@ -127,7 +130,7 @@ const description = `Claim your free ${site.niche.singular} listing on ${site.br
         };
         send(last);
       });
-      $('sent-again').onclick = function () { if (last) send(last); };
+      $('sent-again').onclick = function () { if (last) { form.hidden = false; $('claim-sent').hidden = true; send(last); } };
     })();
   </script>
 </Base>

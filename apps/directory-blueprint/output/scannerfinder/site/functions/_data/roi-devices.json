@@ -1,0 +1,13 @@
+[
+  {"k": "ZYTO Elite", "price": 14750, "train": 1200, "monthly": 50, "src": "ZYTO list price."},
+  {"k": "ZYTO Balance", "price": 479, "train": 1200, "monthly": 50, "src": "Reseller price + Trinity CZS training."},
+  {"k": "ZYTO Evox", "price": 269, "train": 1200, "monthly": 350, "src": "ZYTO publishes no Evox list price. Example: a ZYTO practitioner program charges $350/month for software access including EVOX; hand cradle from $269 (reseller); ZYTO-approved certification (Trinity CZS) $1,200."},
+  {"k": "BICOM optima (est.)", "price": 10000, "train": 0, "monthly": 0, "src": "Third-party estimate; BICOM sells by quote only."},
+  {"k": "Asyra Pro / QEST4", "price": 12500, "train": 0, "monthly": 0, "src": "Competitor-reported price; training included per manufacturer."},
+  {"k": "Rayocomp PS 10 MED Plus", "price": 11687, "train": 0, "monthly": 0, "src": "Rayonex UK list price £8,990."},
+  {"k": "NLS Hunter 4025 (UK package)", "price": 2594, "train": 0, "monthly": 0, "src": "UK reseller package from £1,995."},
+  {"k": "SCIO (new stock)", "price": 10349, "train": 0, "monthly": 0, "src": "EU reseller, net of VAT. Discontinued model."},
+  {"k": "Indigo", "price": 17995, "train": 0, "monthly": 0, "src": "US reseller list; laptop and training extra."},
+  {"k": "AO Scan", "price": 0, "train": 0, "monthly": 149, "src": "$149/month subscription, single third-party source."},
+  {"k": "Custom", "price": 5000, "train": 0, "monthly": 0, "src": "Enter your own numbers."}
+]

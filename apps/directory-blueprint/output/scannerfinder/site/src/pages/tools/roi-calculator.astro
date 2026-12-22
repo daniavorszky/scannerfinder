@@ -6,6 +6,8 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { loadDirectory } from '../../lib/load.mjs';
+// Shared with functions/_lib/roi.js, so the calculator and the comparison email use the same prices.
+import DEVICES from '../../../functions/_data/roi-devices.json';
 const { site } = loadDirectory();
 const base = `https://${site.domain}`;
 const path = '/tools/roi-calculator/';
@@ -146,24 +148,9 @@ const schema = [{
 </style>
 
 <script is:inline src="/ts.js?v=1" defer></script>
-<script is:inline>
+<script is:inline define:vars={{ DEVICES }}>
 (function () {
-  var FX = { USD: 1, GBP: 1.30, EUR: 1.15 };
-  var usd = function (v, c) { return Math.round(v * (FX[c] || 1)); };
   var fmt = function (v) { return v == null || isNaN(v) || !isFinite(v) ? '–' : (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US'); };
-  var DEVICES = [
-    { k: 'ZYTO Elite', price: 14750, train: 1200, monthly: 50, src: 'ZYTO list price.' },
-    { k: 'ZYTO Balance', price: 479, train: 1200, monthly: 50, src: 'Reseller price + Trinity CZS training.' },
-    { k: 'ZYTO Evox', price: 269, train: 1200, monthly: 350, src: 'ZYTO publishes no Evox list price. Example: a ZYTO practitioner program charges $350/month for software access including EVOX; hand cradle from $269 (reseller); ZYTO-approved certification (Trinity CZS) $1,200.' },
-    { k: 'BICOM optima (est.)', price: 10000, train: 0, monthly: 0, src: 'Third-party estimate; BICOM sells by quote only.' },
-    { k: 'Asyra Pro / QEST4', price: 12500, train: 0, monthly: 0, src: 'Competitor-reported price; training included per manufacturer.' },
-    { k: 'Rayocomp PS 10 MED Plus', price: usd(8990, 'GBP'), train: 0, monthly: 0, src: 'Rayonex UK list price £8,990.' },
-    { k: 'NLS Hunter 4025 (UK package)', price: usd(1995, 'GBP'), train: 0, monthly: 0, src: 'UK reseller package from £1,995.' },
-    { k: 'SCIO (new stock)', price: usd(8999, 'EUR'), train: 0, monthly: 0, src: 'EU reseller, net of VAT. Discontinued model.' },
-    { k: 'Indigo', price: 17995, train: 0, monthly: 0, src: 'US reseller list; laptop and training extra.' },
-    { k: 'AO Scan', price: 0, train: 0, monthly: 149, src: '$149/month subscription, single third-party source.' },
-    { k: 'Custom', price: 5000, train: 0, monthly: 0, src: 'Enter your own numbers.' }
-  ];
   var $ = function (s) { return document.querySelector(s); };
   var sel = $('#roiDevice');
   sel.innerHTML = DEVICES.map(function (d, i) { return '<option value="' + i + '">' + d.k + '</option>'; }).join('');
@@ -184,8 +171,8 @@ const schema = [{
     var need = perSession > 0 ? ((upfront / 12) + fixed) / perSession / weeksPerMonth : Infinity;
     var y1 = net * 12 - upfront;
     var k = $('#kPayback');
-    k.textContent = upfront === 0 ? 'Day one' : (isFinite(payback) ? (payback < 1 ? '< 1 month' : payback.toFixed(1) + ' months') : 'Never');
-    k.className = 'v ' + (payback <= 12 || upfront === 0 ? 'good' : (isFinite(payback) ? '' : 'bad'));
+    k.textContent = isFinite(payback) ? (upfront === 0 ? 'Day one' : payback < 1 ? '< 1 month' : payback.toFixed(1) + ' months') : 'Never';
+    k.className = 'v ' + (payback <= 12 ? 'good' : (isFinite(payback) ? '' : 'bad'));
     $('#kNet').textContent = fmt(net); $('#kNet').className = 'v ' + (net > 0 ? 'good' : 'bad');
     $('#kYear1').textContent = fmt(y1); $('#kYear1').className = 'v ' + (y1 >= 0 ? 'good' : 'bad');
     $('#kNeed').textContent = isFinite(need) ? Math.ceil(need) : '–';
@@ -198,7 +185,7 @@ const schema = [{
   sel.addEventListener('change', function (e) { load(+e.target.value); });
   load(0);
 
-  // Lead form: posts the answers plus the calculator's numbers; /api/lead emails them to the leads inbox.
+  // Lead form: posts the answers plus the calculator's numbers; /api/lead emails them to the leads inbox and the comparison to the visitor.
   var lf = $('#leadForm');
   // Country "Other": a required free-text box for the country name.
   var lc = $('#lCountry'), lo = $('#lOther'), low = $('#lOtherWrap');
@@ -213,6 +200,7 @@ const schema = [{
     delete data.country_other;
     data.device = DEVICES[+sel.value].k;
     data.device_price = $('#dPrice').value; data.session_price = $('#sPrice').value; data.sessions_per_week = $('#sWeek').value;
+    data.training = $('#dTrain').value; data.monthly_fee = $('#dMonthly').value; data.other_costs = $('#dOther').value; data.weeks_per_year = $('#sYear').value; data.product_margin = $('#sMargin').value;
     data.payback = $('#kPayback').textContent; data.net_per_month = $('#kNet').textContent;
     data.page = location.href;
     btn.disabled = true; msg.className = 'hint small'; msg.textContent = 'Sending…';
@@ -220,7 +208,7 @@ const schema = [{
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok === true, j: j }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.j && res.j.error || 'failed');
-        lf.reset(); low.hidden = true; lo.required = false; msg.className = 'hint small ok'; msg.textContent = 'Thanks. The comparison is on its way to your inbox.';
+        lf.reset(); low.hidden = true; lo.required = false; msg.className = 'hint small ok'; msg.textContent = res.j.comparison ? 'Thanks. The comparison is on its way to your inbox.' : 'Thanks. We have your request and will email you the comparison.';
       })
       .catch(function () { msg.className = 'hint small err'; msg.innerHTML = 'That did not go through. Try again, or email <a href="mailto:hello@scannerfinder.com">hello@scannerfinder.com</a>.'; })
       .then(function () { btn.disabled = false; });

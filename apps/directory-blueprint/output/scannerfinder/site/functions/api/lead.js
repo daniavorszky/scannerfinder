@@ -1,9 +1,11 @@
-// POST /api/lead — ROI calculator lead form. Emails the answers to ADMIN_EMAIL through Maileroo (EU-friendly; FormSubmit dropped for GDPR).
+// POST /api/lead — ROI calculator lead form. Emails the answers to ADMIN_EMAIL through Maileroo (EU-friendly; FormSubmit dropped for GDPR),
+// then the device comparison to the visitor.
 import { json, readJson, str, isEmail, esc } from '../_lib/util.js';
 import { verificat } from '../_lib/turnstile.js';
 import { sendMail, mailHtml } from '../_lib/mail.js';
+import { comparisonMail } from '../_lib/roi.js';
 
-const FIELDS = ['email', 'country', 'budget', 'timeline', 'background', 'distributors_may_contact', 'device', 'device_price', 'session_price', 'sessions_per_week', 'payback', 'net_per_month', 'page'];
+const FIELDS = ['email', 'country', 'budget', 'timeline', 'background', 'distributors_may_contact', 'device', 'device_price', 'training', 'monthly_fee', 'other_costs', 'session_price', 'product_margin', 'sessions_per_week', 'weeks_per_year', 'payback', 'net_per_month', 'page'];
 
 export async function onRequestPost({ request, env }) {
   const b = await readJson(request);
@@ -24,5 +26,12 @@ export async function onRequestPost({ request, env }) {
   });
   // 424, not 5xx: Cloudflare replaces 5xx bodies from Functions with its own page, and the form needs the JSON.
   if (!sent.ok) return json({ ok: false, error: 'mail_failed' }, 424);
-  return json({ ok: true });
+
+  // The lead is already safe with us. If the visitor's email fails, say so to both sides instead of promising it.
+  const cmp = await sendMail(env, { to: d.email, ...comparisonMail(d) });
+  if (!cmp.ok) {
+    const note = `The automatic comparison did not reach ${d.email}. Send it by hand.`;
+    await sendMail(env, { to: env.ADMIN_EMAIL, replyTo: d.email, subject: 'ScannerFinder ROI: comparison not sent', text: note, html: mailHtml([esc(note)]) });
+  }
+  return json({ ok: true, comparison: cmp.ok });
 }
